@@ -13,21 +13,12 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 20h28v8H27v4h16v8H27v4h19v8H18z' fill='%23d8ff4a'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libre-caslon-display-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the work</a>
-
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot-inner mono">
-    <span class="boot-line">ERNESTO.OS <em>v.26</em></span>
-    <span class="boot-line">loading 6 levels <i class="boot-bar"><b></b></i></span>
-    <span class="boot-line boot-ok">renderer ready</span>
-  </div>
-</div>
 
 <div class="grain" aria-hidden="true"></div>
 <canvas id="field" class="field" aria-hidden="true"></canvas>
@@ -75,7 +66,7 @@
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="wrap hero-in">
       <div class="hero-top">
-        <span class="pill mono" data-enter="1"><i aria-hidden="true"></i>Open to remote · Venezuela</span>
+        <span class="pill mono" data-enter="1">Open to remote · Venezuela</span>
         <span class="mono dim hero-id" data-enter="2">PLAYER 01 / FULL-STACK</span>
       </div>
 
@@ -118,8 +109,10 @@
   <section class="level" id="l1" data-level="1" aria-labelledby="l1-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">01</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l1-title">Recall<span class="thin">Radar</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l1-title">Recall<span class="thin">Radar</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">29,634 FDA recall records. 6,405 cite an undeclared allergen. This service detects the allergen in the text and matches it to one person's profile.</p>
         <ul class="stack mono">
           <li>Python</li><li>FastAPI</li><li>SQLite</li><li>React</li>
@@ -133,7 +126,7 @@
 
       <div class="cabinet" data-demo="radar">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>ALLERGEN RADAR</span>
+          <span class="cab-status">ALLERGEN RADAR</span>
           <span class="cab-tag">SAMPLE DATA</span>
         </div>
         <div class="cab-body radar-grid">
@@ -144,7 +137,6 @@
             <span class="radar-sweep" aria-hidden="true"></span>
             <span class="radar-cross" aria-hidden="true"></span>
             <div class="blips" id="blips"></div>
-            <span class="radar-cap mono" aria-hidden="true">N 29,634 RECORDS</span>
           </div>
           <div class="radar-side">
             <p class="field-label mono">Pick your allergens</p>
@@ -164,18 +156,19 @@
         </div>
         <div class="cab-foot mono">
           <span data-hint>Click an allergen</span>
-          <span class="cab-reward">+100 XP · ALLERGEN HUNTER</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ LEVEL 02 · AIRCHECK ============ -->
-  <section class="level" id="l2" data-level="2" aria-labelledby="l2-title">
+  <section class="level level--flip" id="l2" data-level="2" aria-labelledby="l2-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">02</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l2-title">Air<span class="thin">Check</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l2-title">Air<span class="thin">Check</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">An AQI of 120 means something different to an asthmatic than to a runner. Pick who is going out and get one sentence, not a chart.</p>
         <ul class="stack mono">
           <li>Python</li><li>Open-Meteo</li><li>Rules</li>
@@ -189,7 +182,7 @@
 
       <div class="cabinet" data-demo="aqi">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>AQI ORACLE</span>
+          <span class="cab-status">AQI ORACLE</span>
           <span class="cab-tag">EPA BANDS</span>
         </div>
         <div class="cab-body aqi-grid">
@@ -223,7 +216,6 @@
         </div>
         <div class="cab-foot mono">
           <span data-hint>Change the profile or drag the slider</span>
-          <span class="cab-reward">+100 XP · AIR ORACLE</span>
         </div>
       </div>
     </div>
@@ -233,8 +225,10 @@
   <section class="level" id="l3" data-level="3" aria-labelledby="l3-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">03</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l3-title">MCP <span class="thin">Drift Guard</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l3-title">MCP <span class="thin">Drift Guard</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">An MCP server adds a required field and every agent using it breaks silently. Snapshot the tool contract, diff it in CI, fail on breaking changes.</p>
         <ul class="stack mono">
           <li>Python</li><li>GitHub Actions</li><li>FastAPI</li>
@@ -247,7 +241,7 @@
 
       <div class="cabinet" data-demo="drift">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>CONTRACT SCAN</span>
+          <span class="cab-status">CONTRACT SCAN</span>
           <span class="cab-tag">REAL DIFF</span>
         </div>
         <div class="cab-body drift-body">
@@ -274,18 +268,19 @@ read_file <span class="c-acid">new tool</span></pre>
         </div>
         <div class="cab-foot mono">
           <span data-hint>Run the CI gate</span>
-          <span class="cab-reward">+100 XP · CONTRACT KEEPER</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ LEVEL 04 · AGENT DISPATCH ============ -->
-  <section class="level" id="l4" data-level="4" aria-labelledby="l4-title">
+  <section class="level level--flip" id="l4" data-level="4" aria-labelledby="l4-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">04</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l4-title">Agent <span class="thin">Dispatch</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l4-title">Agent <span class="thin">Dispatch</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">Two workers, one SQLite file, no double claims. Idempotent job creation, token leases and exponential backoff that ends in a dead letter.</p>
         <ul class="stack mono">
           <li>FastAPI</li><li>SQLite</li><li>Docker</li>
@@ -298,7 +293,7 @@ read_file <span class="c-acid">new tool</span></pre>
 
       <div class="cabinet" data-demo="queue">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>QUEUE SIM</span>
+          <span class="cab-status">QUEUE SIM</span>
           <span class="cab-tag">2 WORKERS</span>
         </div>
         <div class="cab-body queue-body">
@@ -332,7 +327,6 @@ read_file <span class="c-acid">new tool</span></pre>
         </div>
         <div class="cab-foot mono">
           <span data-hint>Start the workers</span>
-          <span class="cab-reward">+100 XP · QUEUE MASTER</span>
         </div>
       </div>
     </div>
@@ -342,8 +336,10 @@ read_file <span class="c-acid">new tool</span></pre>
   <section class="level" id="l5" data-level="5" aria-labelledby="l5-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">05</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l5-title">Touchy<span class="thin">OS</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l5-title">Touchy<span class="thin">OS</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">A native macOS menu-bar app for touchscreen MacBooks. Edge swipes snap windows, three fingers open Mission Control, and a virtual trackpad does the rest.</p>
         <ul class="stack mono">
           <li>Swift</li><li>AppKit</li><li>SwiftPM</li>
@@ -356,7 +352,7 @@ read_file <span class="c-acid">new tool</span></pre>
 
       <div class="cabinet" data-demo="touch">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>GESTURE DESK</span>
+          <span class="cab-status">GESTURE DESK</span>
           <span class="cab-tag">DRAG IT</span>
         </div>
         <div class="cab-body">
@@ -388,19 +384,20 @@ read_file <span class="c-acid">new tool</span></pre>
         </div>
         <div class="cab-foot mono">
           <span data-hint>Drag the window into an edge</span>
-          <span class="cab-reward">+100 XP · GESTURE SURGEON</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ LEVEL 06 · TOOLBELT ============ -->
-  <section class="level" id="l6" data-level="6" aria-labelledby="l6-title">
+  <section class="level level--flip" id="l6" data-level="6" aria-labelledby="l6-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">06</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l6-title">The <span class="thin">Toolbelt</span></h2>
-        <p class="level-desc">Three CLIs that keep a repository honest: lint the agent instructions, gate the release, write the commit. Small, dependency-free, real exit codes.</p>
+        <div class="level-head">
+          <h2 class="level-title" id="l6-title">The <span class="thin">Toolbelt</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">Three CLIs with real exit codes: lint the agent instructions, gate the release, write the commit. Small, dependency-free, real exit codes.</p>
         <ul class="stack mono">
           <li>Node</li><li>Go</li><li>Python</li>
         </ul>
@@ -414,7 +411,7 @@ read_file <span class="c-acid">new tool</span></pre>
 
       <div class="cabinet" data-demo="term">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>CI ARCADE</span>
+          <span class="cab-status">CI ARCADE</span>
           <span class="cab-tag">RUN A TOOL</span>
         </div>
         <div class="cab-body term-body">
@@ -431,7 +428,6 @@ read_file <span class="c-acid">new tool</span></pre>
         </div>
         <div class="cab-foot mono">
           <span data-hint>Pick a tool to run it</span>
-          <span class="cab-reward">+100 XP · SHIPPED IT</span>
         </div>
       </div>
     </div>
@@ -442,8 +438,10 @@ read_file <span class="c-acid">new tool</span></pre>
   <section class="level" id="l7" data-level="7" aria-labelledby="l7-title">
     <div class="wrap level-grid">
       <div class="level-meta">
-        <div class="level-eyebrow mono"><span class="lvl-no">07</span><span class="lvl-state" data-state>UNPLAYED</span></div>
-        <h2 class="level-title" id="l7-title">mcp<span class="thin">-smoke</span></h2>
+        <div class="level-head">
+          <h2 class="level-title" id="l7-title">mcp<span class="thin">-smoke</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
         <p class="level-desc">An MCP server can advertise tools an agent cannot actually call. This CLI starts the server, prices every schema in context tokens and calls the safe ones with arguments built from their own schema.</p>
         <ul class="stack mono">
           <li>Python</li><li>JSON-RPC</li><li>GitHub Actions</li>
@@ -457,7 +455,7 @@ read_file <span class="c-acid">new tool</span></pre>
 
       <div class="cabinet" data-demo="probe">
         <div class="cab-head mono">
-          <span class="cab-status"><i class="live" aria-hidden="true"></i>TOOL CONTRACT SCAN</span>
+          <span class="cab-status">TOOL CONTRACT SCAN</span>
           <span class="cab-tag">MCP-SMOKE</span>
         </div>
         <div class="cab-body probe-body">
@@ -484,7 +482,6 @@ read_file <span class="c-acid">new tool</span></pre>
         </div>
         <div class="cab-foot mono">
           <span data-hint>Run the probe</span>
-          <span class="cab-reward">+100 XP · SMOKE TESTER</span>
         </div>
       </div>
     </div>
@@ -494,7 +491,6 @@ read_file <span class="c-acid">new tool</span></pre>
   <section class="final" id="final" aria-labelledby="final-title">
     <div class="wrap final-in">
       <div class="final-head">
-        <span class="mono dim final-kicker">Final screen · 08</span>
         <h2 class="final-title" id="final-title">Next level:<br><em>your team.</em></h2>
         <p class="final-lead">Seven projects, seven mechanisms that work. If you are hiring for full-stack or backend, the source is open and the demos run.</p>
       </div>
@@ -545,7 +541,7 @@ read_file <span class="c-acid">new tool</span></pre>
         <p class="card-note mono">Progress saved in your browser · every claim links to source</p>
       </article>
 
-      <p class="final-foot mono">Eight screens · HTML, CSS and vanilla JS · 2026</p>
+      <p class="final-foot mono">HTML, CSS and vanilla JS · no build step</p>
     </div>
   </section>
 </main>

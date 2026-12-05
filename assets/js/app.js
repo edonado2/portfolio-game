@@ -1,4 +1,4 @@
-/* ERNESTO.OS — shell: boot, HUD, XP, badges, hero field, sound */
+/* ERNESTO.OS — shell: HUD, XP, badges, hero field, sound */
 (function () {
   'use strict';
 
@@ -12,7 +12,7 @@
     6: 'Shipped It',
     7: 'Smoke Tester'
   };
-  var RANKS = ['ROOKIE', 'BUILDER', 'SHIPPER', 'ENGINEER', 'SENIOR', 'STAFF', 'PRINCIPAL', 'COMPLETE'];
+  var RANKS = ['ROOKIE', 'RUNNER', 'BUILDER', 'SHIPPER', 'VETERAN', 'MASTER', 'LEGEND', 'COMPLETE'];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var state = { cleared: [], sound: false };
@@ -149,21 +149,20 @@
     return true;
   }
 
-  /* ---------- boot + entrance ---------- */
-  var html = document.documentElement;
-  var boot = $('#boot');
-  function ready() {
-    if (boot) boot.classList.add('is-done');
-    html.classList.add('is-ready');
-  }
-  if (reduce) {
-    ready();
-  } else {
-    setTimeout(ready, 1350);
-    ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
-      window.addEventListener(ev, ready, { once: true, passive: true });
-    });
-  }
+  /* ---------- entrance (no loading theatre) ---------- */
+  document.documentElement.classList.add('is-ready');
+
+  /* ---------- keyboard: 1-7 levels, 0 card (instant, never animated) ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var map = { '1': '#l1', '2': '#l2', '3': '#l3', '4': '#l4', '5': '#l5', '6': '#l6', '7': '#l7', '0': '#final' };
+    var sel = map[e.key];
+    if (!sel) return;
+    var el = document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  });
 
   /* ---------- section observers ---------- */
   var levels = $$('.level');
