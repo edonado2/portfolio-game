@@ -925,3 +925,11 @@ html[data-motion="off"] *{animation-duration:.001ms !important;transition-durati
   .level--flip .level-meta{order:2}
   .level--flip .cabinet{order:1}
 }
+
+/* ---------- direct ask ---------- */
+.card-ask{
+  margin:16px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:0;
+  text-transform:none;color:var(--dim);line-height:1.5;
+}
+.card-ask a{color:var(--bone);border-bottom:1px solid rgba(216,255,74,.5);padding-bottom:1px}
+.card-ask a:hover{color:var(--acid);border-bottom-color:var(--acid)}
