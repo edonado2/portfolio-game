@@ -11,7 +11,7 @@
     5: 'Gesture Surgeon',
     6: 'Shipped It'
   };
-  var RANKS = ['ROOKIE', 'BUILDER', 'SHIPPER', 'ENGINEER', 'SENIOR', 'STAFF', 'COMPLETE'];
+  var RANKS = ['ROOKIE', 'RUNNER', 'BUILDER', 'SHIPPER', 'VETERAN', 'MASTER', 'COMPLETE'];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var state = { cleared: [], sound: false };
@@ -253,6 +253,19 @@
     state.sound = !state.sound;
     paintSound(); save();
     if (state.sound) blip(660, 0.12, 'triangle', 0.06);
+  });
+
+  /* ---------- keyboard: 1-6 levels, 0 card ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var map = { '1': '#l1', '2': '#l2', '3': '#l3', '4': '#l4', '5': '#l5', '6': '#l6', '0': '#final' };
+    var sel = map[e.key];
+    if (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
   });
 
   /* ---------- reset ---------- */
