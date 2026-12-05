@@ -655,4 +655,89 @@
     });
   })();
 
+  /* ======================================================================
+     LEVEL 07 — mcp-smoke
+     ====================================================================== */
+  (function () {
+    var list = $('#probe-list'), run = $('#probe-run'), note = $('#probe-note');
+    var tokenEl = $('#probe-tokens');
+    var cab = document.querySelector('[data-level="7"] .cabinet');
+    if (!list) return;
+
+    var tools = [
+      { name: 'search_docs', kind: 'read', status: 'ok', note: 'json · 2 keys', tokens: 125 },
+      { name: 'get_status', kind: 'read', status: 'ok', note: 'json · 3 keys', tokens: 49 },
+      { name: 'ping', kind: 'read', status: 'warn', note: 'no description', tokens: 19 },
+      { name: 'save_note', kind: 'write', status: 'skip', note: 'write tool; not called', tokens: 83 },
+      { name: 'broken_search', kind: 'read', status: 'fail', note: 'required `limit` undeclared', tokens: 71 }
+    ];
+    var rows = [], timers = [], running = false;
+    var marks = { ok: '✓', warn: '!', skip: '–', fail: '✗' };
+
+    function row(t) {
+      var el = document.createElement('div');
+      el.className = 'probe-row';
+      el.innerHTML = '<span class="p-name"></span><span class="p-kind"></span>' +
+        '<span class="p-stat">·</span><span class="p-note">waiting</span>';
+      el.querySelector('.p-name').textContent = t.name;
+      var kind = el.querySelector('.p-kind');
+      kind.textContent = t.kind === 'write' ? 'write' : 'read';
+      if (t.kind === 'write') kind.classList.add('is-write');
+      list.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('in'); });
+      return el;
+    }
+
+    function reset() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      list.innerHTML = '';
+      rows = tools.map(row);
+      tokenEl.textContent = '0';
+      note.textContent = 'read-only tools only · nothing runs until you ask';
+      run.disabled = false;
+      run.querySelector('span').textContent = 'Run probe';
+      running = false;
+    }
+
+    function finish() {
+      var failed = tools.filter(function (t) { return t.status === 'fail'; }).length;
+      var called = tools.filter(function (t) { return t.status !== 'skip'; }).length;
+      note.textContent = failed + ' failure · ' + called + ' of ' + tools.length + ' tools called';
+      run.disabled = false;
+      run.querySelector('span').textContent = 'Re-run probe';
+      running = false;
+      if (!G.isCleared(7)) done(7, cab);
+    }
+
+    function start() {
+      if (running) return;
+      reset();
+      running = true;
+      run.disabled = true;
+      run.querySelector('span').textContent = 'Probing…';
+      if (cab) cab.classList.add('is-live');
+      var total = 0, i = 0;
+
+      function step() {
+        if (i >= tools.length) { finish(); return; }
+        var t = tools[i], el = rows[i];
+        var stat = el.querySelector('.p-stat');
+        stat.textContent = marks[t.status] || '·';
+        stat.className = 'p-stat ' + t.status;
+        var text = el.querySelector('.p-note');
+        text.textContent = t.note;
+        text.className = 'p-note ' + (t.status === 'fail' ? 'fail' : t.status === 'warn' ? 'warn' : '');
+        total += t.tokens;
+        tokenEl.textContent = String(total);
+        G.blip(t.status === 'fail' ? 210 : 620, 0.05, 'square', 0.02);
+        i++;
+        timers.push(setTimeout(step, 240));
+      }
+      timers.push(setTimeout(step, 300));
+    }
+
+    run.addEventListener('click', start);
+    reset();
+  })();
 })();
