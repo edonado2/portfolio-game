@@ -9,15 +9,16 @@
     3: 'Contract Keeper',
     4: 'Queue Master',
     5: 'Gesture Surgeon',
-    6: 'Shipped It'
+    6: 'Shipped It',
+    7: 'Smoke Tester'
   };
-  var RANKS = ['ROOKIE', 'BUILDER', 'SHIPPER', 'ENGINEER', 'SENIOR', 'STAFF', 'COMPLETE'];
+  var RANKS = ['ROOKIE', 'BUILDER', 'SHIPPER', 'ENGINEER', 'SENIOR', 'STAFF', 'PRINCIPAL', 'COMPLETE'];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var state = { cleared: [], sound: false };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && Array.isArray(saved.cleared)) state.cleared = saved.cleared.filter(function (n) { return n >= 1 && n <= 6; });
+    if (saved && Array.isArray(saved.cleared)) state.cleared = saved.cleared.filter(function (n) { return n >= 1 && n <= 7; });
     if (saved && typeof saved.sound === 'boolean') state.sound = saved.sound;
   } catch (e) { /* fresh run */ }
 
@@ -67,14 +68,14 @@
   var card = $('#player-card'), badges = $$('#badges li');
 
   // build the six progress bars
-  for (var b = 1; b <= 6; b++) {
+  for (var b = 1; b <= 7; b++) {
     var bar = document.createElement('i');
     bar.setAttribute('data-bar', String(b));
     $('#card-bars').appendChild(bar);
   }
   cardBars = $$('#card-bars i');
 
-  function rankFor(n) { return RANKS[Math.min(n, 6)]; }
+  function rankFor(n) { return RANKS[Math.min(n, 7)]; }
 
   function paintHud(animate) {
     var n = state.cleared.length, xp = n * 100;
@@ -90,10 +91,10 @@
     } else {
       xpNum.textContent = String(xp);
     }
-    xpFill.style.width = (xp / 600 * 100) + '%';
+    xpFill.style.width = (xp / 700 * 100) + '%';
     rankEl.textContent = rankFor(n);
-    cardCleared.innerHTML = n + '<span>/6</span>';
-    cardXp.innerHTML = xp + '<span>/600</span>';
+    cardCleared.innerHTML = n + '<span>/7</span>';
+    cardXp.innerHTML = xp + '<span>/700</span>';
     cardRank.textContent = rankFor(n);
     hudLinks.forEach(function (a) {
       a.classList.toggle('is-cleared', state.cleared.indexOf(Number(a.dataset.nav)) > -1);
@@ -103,7 +104,7 @@
     });
     cardBars.forEach(function (el, i) { el.classList.toggle('on', state.cleared.indexOf(i + 1) > -1); });
     badges.forEach(function (li) { li.classList.toggle('is-on', state.cleared.indexOf(Number(li.dataset.badge)) > -1); });
-    card.classList.toggle('is-complete', n === 6);
+    card.classList.toggle('is-complete', n === 7);
     document.documentElement.style.setProperty('--run', String(n));
   }
 
@@ -139,7 +140,7 @@
     chord();
     toast(100, 'Level ' + (n < 10 ? '0' + n : n) + ' cleared', BADGES[n] + ' unlocked');
     paintLevel(n);
-    if (state.cleared.length === 6) {
+    if (state.cleared.length === 7) {
       setTimeout(function () {
         toast(0, 'Run complete', 'Player card unlocked');
         blip(880, 0.3, 'triangle', 0.05);
